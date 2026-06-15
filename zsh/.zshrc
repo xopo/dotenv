@@ -24,12 +24,6 @@ fi
 
 export HOST="home mb2pro"
 
-# bun completions
-[ -s "/Users/opo/.bun/_bun" ] && source "/Users/opo/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
 
 [ -f "$HOME/.zsh_local" ] && source "$HOME/.zsh_local"
 [ -f "$HOME/.config/zsh/.zsh_aliases" ] && source "$HOME/.config/zsh/.zsh_aliases"
@@ -46,3 +40,57 @@ function sesh-sessions() {
     sesh connect $session
   }
 }
+
+opencode() {
+  local opendir="$HOME/container/code"
+  local projectdir="$HOME/learn/go/go-gallery"
+  local containerdir="/web/go-mp3"
+  local img="go-gallery"
+  local rebuild=false
+  local cmd_args=()
+  local container="opencode"
+
+  #check flags 
+  for arg in "$@"; do 
+    if [[ "$arg" == "--rebuild" ]]; then
+      echo "rebuild flag found"
+      rebuild=true
+    else 
+      cmd_args+=("$arg")
+    fi
+  done
+
+
+
+  if $rebuild || ! podman image exists "$img" 2>/dev/null; then 
+    echo "Building $img..."
+    podman build -t "$img" "$opendir" || return 1 
+  fi 
+
+  podman run -it --rm \
+    -p 4000:4000 \
+    --name "$container" \
+    -v "$projectdir:$containerdir" \
+    -w $containerdir \
+    "$img"
+}
+
+eval "$(zoxide init zsh)"
+alias odw="watchexec -e odin -- odin run ."
+
+sread () {
+	if [[ -z "$1" ]]
+	then
+		echo "Usage: read_slow <file>"
+		return 1
+	fi
+	while IFS= read -r line
+	do
+		echo "$line"
+		sleep 0.15
+	done < "$1"
+}
+
+# allow lazydocker to work with podman
+alias docker=podman
+export DOCKER_HOST=unix://$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')    
