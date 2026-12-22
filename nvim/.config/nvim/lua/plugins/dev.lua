@@ -1,28 +1,5 @@
 return {
     {
-        'ray-x/navigator.lua',
-        enabled = false,
-        requires = {
-            { 'ray-x/guihua.lua', run = 'cd lua/fzy && make' },
-            { 'neovim/nvim-lspconfig' },
-        },
-        config = function()
-            require('navigator').setup({
-                debug = false,
-                width = 0.75,
-            })
-        end,
-    },
-    {
-        'chrisgrieser/nvim-early-retirement', -- close buffers not used after a while - 20min default
-        config = true,
-        event = 'VeryLazy',
-        opts = {
-            retirementAgeMins = 60,
-            minimumBufferNum = 4,
-        },
-    },
-    {
         -- there are problems in mac with alt key inside vim/nvim
         'clvnkhr/macaltkey.nvim',
         config = function() require('macaltkey').setup() end,

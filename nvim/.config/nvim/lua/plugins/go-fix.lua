@@ -1,12 +1,18 @@
 return {
     {
-        'LazyVim/LazyVim',
-        opts = function()
-            local ok, extra = pcall(require, 'lazyvim.plugins.extras.lang.go')
-            if ok then
-                -- disable the semantic-token workaround
-            end
-        end,
+        -- disable highlight for go - should be for tmpl go-tmpl and avoid highlight all tags
+        'neovim/nvim-lspconfig',
+        opts = {
+            setup = {
+                gopls = function(_, opts)
+                    opts.on_attach = function(client, bufnr)
+                        if vim.bo[bufnr].filetype == 'gotmpl' then
+                            client.server_capabilities.documentHighlightProvider = false
+                        end
+                    end
+                end,
+            },
+        },
     },
 
     -- {

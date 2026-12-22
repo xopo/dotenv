@@ -1,3 +1,4 @@
+config-version = 2
 # Reference: https://github.com/i3/i3/blob/next/etc/config
 after-login-command = []
 after-startup-command = []
@@ -370,7 +371,7 @@ run = "move-node-to-workspace 1"
 
 [[on-window-detected]]
 if.app-id = 'com.vscodium'
-run = "move-node-to-workspace 8"
+run = "move-node-to-workspace 9"
 
 [[on-window-detected]]
 if.app-id = 'com.apple.Preview'

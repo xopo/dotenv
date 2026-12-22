@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permission": {
+    "skill": {
+      "*": "allow",
+      "code-simplify": "ask",
+      "grill-me": "ask",
+      "scaffold": "ask"
+    }
+  }
+}

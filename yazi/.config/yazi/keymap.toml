@@ -25,4 +25,5 @@ prepend_keymap = [
   { on = "H", run = "plugin split-tabs spl_switch_tab", desc = "split-tabs: toggle split tabs mode" },
   { on = "L", run = "plugin split-tabs spl_switch_tab", desc = "split-tabs: toggle split tabs mode" },
   { on = "P", run = "plugin split-tabs spl_preview", des = "Split-tabs: toggle preview pane" },
+  { on = "C", run = "plugin ouch", desc = "Compress with ouch" },
 ]

@@ -41,6 +41,10 @@ return {
                     activeBorderColor = { fg = 'Constant', bold = true },
                 },
             },
+            bigfile = {
+                file_size = 10 * 1024 * 1024,
+                line_length = 100 * 1000,
+            },
         },
     },
     -- {
