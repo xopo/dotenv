@@ -5,12 +5,13 @@ local tab, paths = cx.active, {}
 	if #paths == 0 and tab.current.hovered then
 		paths[1] = tostring(tab.current.hovered.url)
 	end
+
 	return paths
 end)
 
 return {
 	entry = function()
-		ya.manager_emit("escape", { visual = true })
+		ya.emit("escape", { visual = true })
 
 		local urls = selected_or_hovered()
 		if #urls == 0 then

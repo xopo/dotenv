@@ -26,7 +26,6 @@ fi
 ZSH_HOME="$HOME/.config/zsh"
 
 [ -f "$ZSH_HOME/local.zsh" ] && source "$ZSH_HOME/local.zsh"
-[ -f "$HOME/.zsh_local" ] && source "$HOME/.zsh_local"
 [ -f "$ZSH_HOME/functions.zsh" ] && source "$ZSH_HOME/functions.zsh"
 [ -f "$ZSH_HOME/aliases.zsh" ] && source "$ZSH_HOME/aliases.zsh"
 [ -f "$ZSH_HOME/work.zsh" ] && source "$ZSH_HOME/work.zsh"

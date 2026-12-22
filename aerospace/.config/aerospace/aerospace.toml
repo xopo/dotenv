@@ -333,10 +333,6 @@ if.app-id = 'com.apple.finder'
 run = "layout floating"
 
 [[on-window-detected]]
-if.app-id = 'com.apple.ActivityMonitor'
-run = "layout floating"
-
-[[on-window-detected]]
 if.app-id = 'com.apple.iCal'
 run = "layout floating"
 
@@ -347,6 +343,10 @@ run = "move-node-to-workspace 2"
 
 [[on-window-detected]]
 if.app-id = 'com.github.wez.wezterm'
+run = "move-node-to-workspace 10"
+
+[[on-window-detected]]
+if.app-id = 'net.kovidgoyal.kitty'
 run = "move-node-to-workspace 10"
 
 [[on-window-detected]]

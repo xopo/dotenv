@@ -4,7 +4,6 @@ return {
         opts = {
             ensure_installed = { 'html', 'tsx', 'javascript', 'typescript', 'xml', 'toml', 'mustache' },
             highlight = { enable = true },
-            matchup = { enable = true },
         },
     },
     {

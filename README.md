@@ -5,9 +5,7 @@
 go to each folder and do
 
 ```bash
-stow zshrc
-stow nvim
-stow tmux
+stow zshrc nvim tmux
 ```
 
 ## .zshrc

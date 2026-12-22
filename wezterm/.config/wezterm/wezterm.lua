@@ -21,7 +21,7 @@ wezterm.on("update-status", function(window) --, _pane)
 			},
 		}
 	end
-	window:get_config_overrides(overrides)
+	window:set_config_overrides(overrides)
 end)
 
 return config
